@@ -17,4 +17,359 @@
   <!-- Sticky Navbar -->
   <header class="fixed top-0 w-full z-50 bg-black/85 backdrop-blur-md border-b border-stone-800/80">
     <div class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
-      <a href="#" class="font-display text-xl md:text-2xl font-extrabold tracking-widest t
+      <a href="#" class="font-display text-xl md:text-2xl font-extrabold tracking-widest text-amber-500">
+        BBQ NITE
+      </a>
+      <nav class="hidden md:flex gap-8 text-xs uppercase tracking-widest text-stone-300 font-medium">
+        <a href="#experience" class="hover:text-amber-400 transition">The Grill</a>
+        <a href="#menu" class="hover:text-amber-400 transition">Menu</a>
+        <a href="#catering" class="hover:text-amber-400 transition">Catering</a>
+        <a href="#visit" class="hover:text-amber-400 transition">Hours & Location</a>
+      </nav>
+      <a href="tel:5165324181" class="bg-orange-600 hover:bg-orange-500 text-white text-xs md:text-sm font-semibold px-4 md:px-5 py-2.5 rounded-full transition shadow-lg shadow-orange-950/50">
+        Call (516) 532-4181
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 px-6 text-center overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(234,88,12,0.24)_0%,_rgba(9,8,7,1)_72%)]"></div>
+
+    <div class="relative z-10 max-w-4xl">
+      <span class="inline-block px-4 py-1.5 mb-6 text-xs uppercase tracking-[0.22em] border border-amber-500/40 text-amber-400 rounded-full bg-amber-950/30">
+        667 Elmont Rd, Elmont, NY • Open Daily 11:45 AM – 9:46 PM
+      </span>
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.08]">
+        Charcoal Tandoor <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">Meets Street Grill</span>
+      </h1>
+      <p class="text-stone-300 text-base sm:text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+        From smoky Seekh Kababs, Chicken Bihari, and Weekend Nihari to crispy Zingers, Platters Over Rice, and fresh Naan pulled straight from the tandoor.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#menu" class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-8 py-4 rounded-full transition ember-glow">
+          Explore Full Menu
+        </a>
+        <a href="#catering" class="border border-stone-700 hover:border-amber-500 text-white px-8 py-4 rounded-full transition">
+          Catering & Food Boxes
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Section -->
+  <section id="experience" class="py-20 px-6 border-t border-stone-900 bg-stone-950/70">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+      <div class="p-7 rounded-2xl bg-gradient-to-br from-stone-900 to-black border border-stone-800">
+        <p class="text-xs uppercase tracking-widest text-orange-500 mb-2">Clay Oven & Charcoal</p>
+        <h3 class="text-2xl font-bold text-white mb-3">Tandoori & Kababs</h3>
+        <p class="text-stone-400 text-sm leading-relaxed">
+          Hand-skewered Seekh Kabab ($2.50), tender Chicken Malai Boti, Lamb Chops, and freshly baked Butter, Garlic & Keema Naan.
+        </p>
+      </div>
+      <div class="p-7 rounded-2xl bg-gradient-to-br from-stone-900 to-black border border-amber-500/30 ember-glow">
+        <p class="text-xs uppercase tracking-widest text-amber-400 mb-2">Authentic Desi Kitchen</p>
+        <h3 class="text-2xl font-bold text-white mb-3">Weekend Specials</h3>
+        <p class="text-stone-400 text-sm leading-relaxed">
+          Slow-simmered Beef Nihari, rich Haleem, and made-to-order Goat Karahi on weekends—plus daily Chicken Biryani & Lahori Chana.
+        </p>
+      </div>
+      <div class="p-7 rounded-2xl bg-gradient-to-br from-stone-900 to-black border border-stone-800">
+        <p class="text-xs uppercase tracking-widest text-orange-500 mb-2">Late Cravings & Catering</p>
+        <h3 class="text-2xl font-bold text-white mb-3">Zingers, Rolls & Trays</h3>
+        <p class="text-stone-400 text-sm leading-relaxed">
+          Crispy Zinger 2.0 burgers, Chicken & Lamb Over Rice, Masala Fries, Special Rolls, Food Boxes, and full party trays.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-24 px-5 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-xs uppercase tracking-[0.25em] text-orange-500 font-semibold">Fresh Off The Flame</span>
+      <h2 class="text-3xl md:text-5xl font-bold text-white mt-2 mb-4">BBQ Nite Menu</h2>
+      <p class="text-stone-400 text-sm md:text-base max-w-xl mx-auto mb-8">
+        Filter by section or search for any dish below.
+      </p>
+
+      <!-- Live Search Input -->
+      <div class="max-w-md mx-auto mb-7">
+        <input
+          type="text"
+          id="menu-search"
+          oninput="renderMenu()"
+          placeholder="Search dishes (e.g., Zinger, Nihari, Naan, Wings)..."
+          class="w-full px-5 py-3.5 rounded-full bg-stone-900 border border-stone-800 text-white placeholder-stone-500 text-sm focus:border-amber-500 outline-none transition"
+        />
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5" id="category-tabs"></div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-container" class="space-y-12"></div>
+
+    <p class="text-center text-stone-500 text-xs mt-10">
+      *Prices are subject to change without notice. For Goat Karahi availability on weekends, please call ahead.
+    </p>
+  </section>
+
+  <!-- Catering Prices Section -->
+  <section id="catering" class="py-24 px-5 border-t border-stone-900 bg-stone-950">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Events • Parties • Gatherings</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-white mt-2 mb-4">Catering Prices</h2>
+        <p class="text-stone-300 text-base md:text-lg mb-6">
+          <span class="text-amber-400 font-bold">We Offer Food Boxes!</span> Call Khurram directly to customize trays for your event.
+        </p>
+        <a href="tel:5165324181" class="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white font-bold px-7 py-3.5 rounded-full transition ember-glow">
+          Call Khurram: (516) 532-4181
+        </a>
+      </div>
+
+      <!-- Responsive Catering Table -->
+      <div class="overflow-x-auto rounded-2xl border border-stone-800 bg-black/70">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-stone-800 bg-stone-900/90 text-xs uppercase tracking-widest text-amber-400">
+              <th class="py-4 px-5">Item</th>
+              <th class="py-4 px-5 text-right">Half Tray</th>
+              <th class="py-4 px-5 text-right">Med Tray</th>
+              <th class="py-4 px-5 text-right">Large Tray</th>
+            </tr>
+          </thead>
+          <tbody id="catering-tbody" class="divide-y divide-stone-800/70 text-sm md:text-base"></tbody>
+        </table>
+      </div>
+      <p class="text-center text-stone-500 text-xs mt-4">*Prices are subject to change without notice.</p>
+    </div>
+  </section>
+
+  <!-- Catering / Inquiry Form + Hours & Location -->
+  <section id="visit" class="py-24 px-5 border-t border-stone-900 bg-[#090807]">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left: Hours & Address -->
+      <div class="space-y-8">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-orange-500 font-semibold">Visit BBQ Nite</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Location & Hours</h2>
+          <p class="text-stone-300 text-lg font-medium">667 Elmont Rd, Elmont, NY 11003</p>
+          <p class="text-stone-400 text-sm mt-1">Phone: <a href="tel:5165324181" class="text-amber-400 hover:underline">(516) 532-4181</a></p>
+
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=667+Elmont+Rd+Elmont+NY+11003"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm px-6 py-3 rounded-full transition"
+            >
+              Get Directions (Google Maps)
+            </a>
+            <a
+              href="tel:5165324181"
+              class="border border-stone-700 hover:border-amber-500 text-white font-semibold text-sm px-6 py-3 rounded-full transition"
+            >
+              Call Store
+            </a>
+          </div>
+        </div>
+
+        <!-- Hours Card -->
+        <div class="p-7 rounded-2xl bg-stone-900/60 border border-stone-800">
+          <h3 class="text-xl font-bold text-amber-400 mb-4">Hours of Operation</h3>
+          <ul class="space-y-2.5 text-sm text-stone-300">
+            <li class="flex justify-between border-b border-stone-800/80 pb-2"><span>Sunday</span><span class="text-white font-medium">11:45 AM – 9:46 PM</span></li>
+            <li class="flex justify-between border-b border-stone-800/80 pb-2"><span>Monday</span><span class="text-white font-medium">11:45 AM – 9:46 PM</span></li>
+            <li class="flex justify-between border-b border-stone-800/80 pb-2"><span>Tuesday</span><span class="text-white font-medium">11:45 AM – 9:46 PM</span></li>
+            <li class="flex justify-between border-b border-stone-800/80 pb-2"><span>Wednesday</span><span class="text-white font-medium">11:45 AM – 9:46 PM</span></li>
+            <li class="flex justify-between border-b border-stone-800/80 pb-2"><span>Thursday</span><span class="text-white font-medium">11:45 AM – 9:46 PM</span></li>
+            <li class="flex justify-between border-b border-stone-800/80 pb-2"><span>Friday</span><span class="text-white font-medium">11:45 AM – 9:46 PM</span></li>
+            <li class="flex justify-between"><span>Saturday</span><span class="text-white font-medium">11:45 AM – 9:46 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Catering & Event Request Form -->
+      <div class="p-8 rounded-2xl bg-stone-900/50 border border-stone-800">
+        <h3 class="text-2xl font-bold text-white mb-2">Catering & Food Box Inquiry</h3>
+        <p class="text-stone-400 text-sm mb-6">
+          Planning a party or need food boxes? Send us a message or call Khurram at <span class="text-amber-400">(516) 532-4181</span>.
+        </p>
+
+        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE">
+          <input type="hidden" name="subject" value="New BBQ Nite Catering / Event Inquiry">
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-3 rounded-lg bg-black border border-stone-800 text-white text-sm focus:border-amber-500 outline-none">
+            <input type="tel" name="phone" placeholder="Phone Number" required class="w-full px-4 py-3 rounded-lg bg-black border border-stone-800 text-white text-sm focus:border-amber-500 outline-none">
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="email" name="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-lg bg-black border border-stone-800 text-white text-sm focus:border-amber-500 outline-none">
+            <input type="text" name="event_date" placeholder="Event Date & Guest Count" class="w-full px-4 py-3 rounded-lg bg-black border border-stone-800 text-white text-sm focus:border-amber-500 outline-none">
+          </div>
+          <textarea name="message" rows="4" placeholder="Which trays or food boxes are you interested in?" required class="w-full px-4 py-3 rounded-lg bg-black border border-stone-800 text-white text-sm focus:border-amber-500 outline-none"></textarea>
+
+          <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3.5 rounded-lg transition">
+            Send Catering Inquiry
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 px-6 border-t border-stone-900 text-center text-stone-500 text-sm">
+    <p class="font-display text-amber-500 text-xl font-bold mb-2">BBQ NITE</p>
+    <p>667 Elmont Rd, Elmont, NY 11003 • (516) 532-4181</p>
+    <p class="mt-1 text-xs text-stone-600">Open Daily: 11:45 AM – 9:46 PM</p>
+  </footer>
+
+  <!-- Menu & Catering Data + Interactive Logic -->
+  <script>
+    const menuSections = [
+      {
+        id: 'tandoori',
+        title: 'Under Tandoori Item',
+        items: [
+          { name: 'Seekh Kabab', price: '$2.50' },
+          { name: 'Chicken Behari', price: '$10' },
+          { name: 'Lamb Chops (2/4pcs)', price: '$8 / $16' },
+          { name: 'Chicken Tikka Boti', price: '$10' },
+          { name: 'Chicken Malai Boti', price: '$10' },
+          { name: 'Chicken Leg', price: '$4' },
+          { name: 'Mixed Grill', price: '$12' },
+          { name: 'Shish Tawook', price: '$10' },
+          { name: 'Tandoori Wings 6PC', price: '$10' }
+        ]
+      },
+      {
+        id: 'traditional',
+        title: 'Traditional',
+        items: [
+          { name: 'Chicken Biryani', price: '$8' },
+          { name: 'Beef Nihari', price: '$14', badge: 'Weekend Special' },
+          { name: 'Goat Korma', price: '$14' },
+          { name: 'Haleem', price: '$12', badge: 'Weekend Special' },
+          { name: 'Chana', price: '$6', badge: 'Lahori Special' },
+          { name: 'Chicken Makhni', price: '$10' },
+          { name: 'Achaari Chicken', price: '$10' },
+          { name: 'Goat Karahi', price: '$16', badge: 'Weekend Only', note: 'Plz call for availability' }
+        ]
+      },
+      {
+        id: 'wings',
+        title: 'Wings & Things',
+        items: [
+          { name: 'Wings 6PCS', price: '$8' },
+          { name: 'Wings 10PCS', price: '$12' },
+          { name: 'Wings 15PCS', price: '$16' },
+          { name: 'Nuggets 8PCS W/Fries', price: '$6' },
+          { name: 'Tenders W/Fries', price: '$7' },
+          { name: 'Masala Fries', price: '$3' },
+          { name: 'Regular Fries', price: '$3' }
+        ]
+      },
+      {
+        id: 'burgers',
+        title: 'Burgers / Gyros',
+        items: [
+          { name: 'Zinger Classic', price: '$6' },
+          { name: 'Zinger 2.0', price: '$9' },
+          { name: 'Double Zinger Burger', price: '$9' },
+          { name: 'Cheese Burger', price: '$6' },
+          { name: 'Double Cheese Burger', price: '$8' },
+          { name: 'Chicken over Rice', price: '$8' },
+          { name: 'Lamb over Rice', price: '$8' },
+          { name: 'Mixed over Rice', price: '$8' },
+          { name: 'Tikka over Rice', price: '$8' },
+          { name: 'Beef Cheese Steak', price: '$8' },
+          { name: 'Chicken Cheese Steak', price: '$8' }
+        ]
+      },
+      {
+        id: 'rolls',
+        title: 'Special Rolls',
+        items: [
+          { name: 'Kabab Roll (Single)', price: '$4' },
+          { name: 'Kabab Roll (Double)', price: '$6' },
+          { name: 'Chicken Tikka Roll', price: '$6' },
+          { name: 'Mixed Gyro Roll', price: '$7', note: 'Lamb + Chicken' },
+          { name: 'Mixed Roll (Chicken)', price: '$6' },
+          { name: 'Lamb Roll', price: '$6' }
+        ]
+      },
+      {
+        id: 'bread',
+        title: 'Bread Special',
+        items: [
+          { name: 'Naan (Butter)', price: '$1.50' },
+          { name: 'Tandoori Roti', price: '$1.50' },
+          { name: 'Sesame Naan', price: '$2' },
+          { name: 'Cheese Naan', price: '$3' },
+          { name: 'Garlic Naan', price: '$3' },
+          { name: 'Onion Kulcha', price: '$3' },
+          { name: 'Keema Naan', price: '$4' }
+        ]
+      },
+      {
+        id: 'drinks',
+        title: 'Drinks Specials',
+        items: [
+          { name: 'Soda Can', price: '$1' },
+          { name: 'Water Bottle', price: '$1' }
+        ]
+      }
+    ];
+
+    const cateringData = [
+      { item: 'Haleem', half: '$60', med: '$100', large: '$135' },
+      { item: 'Nihari', half: '$60', med: '$120', large: '$150' },
+      { item: 'Goat Kerhai', half: '$75', med: '$140', large: '$170' },
+      { item: 'Goat Korma', half: '$55', med: '$90', large: '$125' },
+      { item: 'Chicken Biryani', half: '$40', med: '$80', large: '$110' },
+      { item: 'Goat Biryani', half: '$40', med: '$80', large: '$110' },
+      { item: 'Chicken Kerhai', half: '$50', med: '$80', large: '$120' },
+      { item: 'Chicken Korma', half: '$50', med: '$80', large: '$120' },
+      { item: 'Achari Chicken', half: '$40', med: '$80', large: '$110' },
+      { item: 'Chicken Makhni', half: '$40', med: '$80', large: '$110' },
+      { item: 'Chicken Tikkar Boti', half: '$60', med: '$100', large: '$135' },
+      { item: 'Chicken Bihari', half: '$65', med: '$120', large: '$150' },
+      { item: 'Mix Grill', half: '$60', med: '$100', large: '$150' },
+      { item: 'Chana', half: '$30', med: '$60', large: '$80' },
+      { item: 'Kheer', half: '$45', med: '$65', large: '$80' },
+      { item: 'Brown Rice', half: '$30', med: '$50', large: '$75' }
+    ];
+
+    let activeCategory = 'all';
+
+    function setCategory(catId) {
+      activeCategory = catId;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('category-tabs');
+      const tabs = [{ id: 'all', title: 'All Items' }, ...menuSections.map(s => ({ id: s.id, title: s.title }))];
+
+      tabsEl.innerHTML = tabs.map(tab => {
+        const isActive = tab.id === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${tab.id}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
+              isActive
+                ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20'
+                : 'bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50'
+            }"
+          >
+            ${tab.title}
+          </button>
+        `;
+      }).jo
