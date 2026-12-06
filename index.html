@@ -84,7 +84,7 @@
     </div>
   </section>
 
-  <!-- Interactive Menu Section -->
+  <!-- Menu Section (100% Static HTML + Live Filter/Search) -->
   <section id="menu" class="py-24 px-5 max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <span class="text-xs uppercase tracking-[0.25em] text-orange-500 font-semibold">Fresh Off The Flame</span>
@@ -98,25 +98,174 @@
         <input
           type="text"
           id="menu-search"
-          oninput="renderMenu()"
+          oninput="filterMenu()"
           placeholder="Search dishes (e.g., Zinger, Nihari, Naan, Wings)..."
           class="w-full px-5 py-3.5 rounded-full bg-stone-900 border border-stone-800 text-white placeholder-stone-500 text-sm focus:border-amber-500 outline-none transition"
         />
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap justify-center gap-2.5" id="category-tabs"></div>
+      <div class="flex flex-wrap justify-center gap-2.5" id="category-tabs">
+        <button onclick="setCategory('all', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-amber-500 text-black">All Items</button>
+        <button onclick="setCategory('tandoori', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50">Under Tandoori Item</button>
+        <button onclick="setCategory('traditional', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50">Traditional</button>
+        <button onclick="setCategory('wings', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50">Wings &amp; Things</button>
+        <button onclick="setCategory('burgers', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50">Burgers / Gyros</button>
+        <button onclick="setCategory('rolls', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50">Special Rolls</button>
+        <button onclick="setCategory('bread', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50">Bread Special</button>
+        <button onclick="setCategory('drinks', this)" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50">Drinks Specials</button>
+      </div>
     </div>
 
-    <!-- Menu Grid -->
-    <div id="menu-container" class="space-y-12"></div>
+    <div id="menu-container" class="space-y-12">
+
+      <!-- 1. Under Tandoori Item -->
+      <div class="menu-section" data-section="tandoori">
+        <div class="flex items-center gap-4 mb-5">
+          <h3 class="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">Under Tandoori Item</h3>
+          <div class="h-px flex-1 bg-stone-800"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Seekh Kabab</span><span class="font-bold text-amber-400">$2.50</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Behari</span><span class="font-bold text-amber-400">$10</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Lamb Chops (2/4pcs)</span><span class="font-bold text-amber-400 whitespace-nowrap">$8 / $16</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Tikka Boti</span><span class="font-bold text-amber-400">$10</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Malai Boti</span><span class="font-bold text-amber-400">$10</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Leg</span><span class="font-bold text-amber-400">$4</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Mixed Grill</span><span class="font-bold text-amber-400">$12</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Shish Tawook</span><span class="font-bold text-amber-400">$10</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Tandoori Wings 6PC</span><span class="font-bold text-amber-400">$10</span></div>
+        </div>
+      </div>
+
+      <!-- 2. Traditional -->
+      <div class="menu-section" data-section="traditional">
+        <div class="flex items-center gap-4 mb-5">
+          <h3 class="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">Traditional</h3>
+          <div class="h-px flex-1 bg-stone-800"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Biryani</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3">
+            <div><span class="font-semibold text-white">Beef Nihari</span> <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-600/20 text-orange-400 border border-orange-500/30">Weekend Special</span></div>
+            <span class="font-bold text-amber-400">$14</span>
+          </div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Goat Korma</span><span class="font-bold text-amber-400">$14</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3">
+            <div><span class="font-semibold text-white">Haleem</span> <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-600/20 text-orange-400 border border-orange-500/30">Weekend Special</span></div>
+            <span class="font-bold text-amber-400">$12</span>
+          </div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3">
+            <div><span class="font-semibold text-white">Chana</span> <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-600/20 text-orange-400 border border-orange-500/30">Lahori Special</span></div>
+            <span class="font-bold text-amber-400">$6</span>
+          </div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Makhni</span><span class="font-bold text-amber-400">$10</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Achaari Chicken</span><span class="font-bold text-amber-400">$10</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3">
+            <div>
+              <span class="font-semibold text-white">Goat Karahi</span> <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-600/20 text-orange-400 border border-orange-500/30">Weekend Only</span>
+              <p class="text-xs text-stone-400 mt-1">Plz call for availability</p>
+            </div>
+            <span class="font-bold text-amber-400">$16</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Wings & Things -->
+      <div class="menu-section" data-section="wings">
+        <div class="flex items-center gap-4 mb-5">
+          <h3 class="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">Wings &amp; Things</h3>
+          <div class="h-px flex-1 bg-stone-800"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Wings 6PCS</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Wings 10PCS</span><span class="font-bold text-amber-400">$12</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Wings 15PCS</span><span class="font-bold text-amber-400">$16</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Nuggets 8PCS W/Fries</span><span class="font-bold text-amber-400">$6</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Tenders W/Fries</span><span class="font-bold text-amber-400">$7</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Masala Fries</span><span class="font-bold text-amber-400">$3</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Regular Fries</span><span class="font-bold text-amber-400">$3</span></div>
+        </div>
+      </div>
+
+      <!-- 4. Burgers / Gyros -->
+      <div class="menu-section" data-section="burgers">
+        <div class="flex items-center gap-4 mb-5">
+          <h3 class="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">Burgers / Gyros</h3>
+          <div class="h-px flex-1 bg-stone-800"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Zinger Classic</span><span class="font-bold text-amber-400">$6</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Zinger 2.0</span><span class="font-bold text-amber-400">$9</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Double Zinger Burger</span><span class="font-bold text-amber-400">$9</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Cheese Burger</span><span class="font-bold text-amber-400">$6</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Double Cheese Burger</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken over Rice</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Lamb over Rice</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Mixed over Rice</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Tikka over Rice</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Beef Cheese Steak</span><span class="font-bold text-amber-400">$8</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Cheese Steak</span><span class="font-bold text-amber-400">$8</span></div>
+        </div>
+      </div>
+
+      <!-- 5. Special Rolls -->
+      <div class="menu-section" data-section="rolls">
+        <div class="flex items-center gap-4 mb-5">
+          <h3 class="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">Special Rolls</h3>
+          <div class="h-px flex-1 bg-stone-800"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Kabab Roll (Single)</span><span class="font-bold text-amber-400">$4</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Kabab Roll (Double)</span><span class="font-bold text-amber-400">$6</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Chicken Tikka Roll</span><span class="font-bold text-amber-400">$6</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3">
+            <div><span class="font-semibold text-white">Mixed Gyro Roll</span><p class="text-xs text-stone-400 mt-1">Lamb + Chicken</p></div>
+            <span class="font-bold text-amber-400">$7</span>
+          </div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Mixed Roll (Chicken)</span><span class="font-bold text-amber-400">$6</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Lamb Roll</span><span class="font-bold text-amber-400">$6</span></div>
+        </div>
+      </div>
+
+      <!-- 6. Bread Special -->
+      <div class="menu-section" data-section="bread">
+        <div class="flex items-center gap-4 mb-5">
+          <h3 class="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">Bread Special</h3>
+          <div class="h-px flex-1 bg-stone-800"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Naan (Butter)</span><span class="font-bold text-amber-400">$1.50</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Tandoori Roti</span><span class="font-bold text-amber-400">$1.50</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Sesame Naan</span><span class="font-bold text-amber-400">$2</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Cheese Naan</span><span class="font-bold text-amber-400">$3</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Garlic Naan</span><span class="font-bold text-amber-400">$3</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Onion Kulcha</span><span class="font-bold text-amber-400">$3</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Keema Naan</span><span class="font-bold text-amber-400">$4</span></div>
+        </div>
+      </div>
+
+      <!-- 7. Drinks Specials -->
+      <div class="menu-section" data-section="drinks">
+        <div class="flex items-center gap-4 mb-5">
+          <h3 class="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">Drinks Specials</h3>
+          <div class="h-px flex-1 bg-stone-800"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Soda Can</span><span class="font-bold text-amber-400">$1</span></div>
+          <div class="menu-card p-4 rounded-xl bg-stone-900/65 border border-stone-800/90 flex justify-between items-start gap-3"><span class="font-semibold text-white">Water Bottle</span><span class="font-bold text-amber-400">$1</span></div>
+        </div>
+      </div>
+
+      <p id="no-results" class="hidden text-center text-stone-400 py-10">No matching dishes found. Try another search!</p>
+    </div>
 
     <p class="text-center text-stone-500 text-xs mt-10">
       *Prices are subject to change without notice. For Goat Karahi availability on weekends, please call ahead.
     </p>
   </section>
 
-  <!-- Catering Prices Section -->
+  <!-- Catering Prices Section (100% Static HTML Rows) -->
   <section id="catering" class="py-24 px-5 border-t border-stone-900 bg-stone-950">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-12">
@@ -141,7 +290,24 @@
               <th class="py-4 px-5 text-right">Large Tray</th>
             </tr>
           </thead>
-          <tbody id="catering-tbody" class="divide-y divide-stone-800/70 text-sm md:text-base"></tbody>
+          <tbody class="divide-y divide-stone-800/70 text-sm md:text-base">
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Haleem</td><td class="py-3.5 px-5 text-right text-stone-300">$60</td><td class="py-3.5 px-5 text-right text-stone-300">$100</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$135</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Nihari</td><td class="py-3.5 px-5 text-right text-stone-300">$60</td><td class="py-3.5 px-5 text-right text-stone-300">$120</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$150</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Goat Kerhai</td><td class="py-3.5 px-5 text-right text-stone-300">$75</td><td class="py-3.5 px-5 text-right text-stone-300">$140</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$170</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Goat Korma</td><td class="py-3.5 px-5 text-right text-stone-300">$55</td><td class="py-3.5 px-5 text-right text-stone-300">$90</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$125</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Chicken Biryani</td><td class="py-3.5 px-5 text-right text-stone-300">$40</td><td class="py-3.5 px-5 text-right text-stone-300">$80</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$110</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Goat Biryani</td><td class="py-3.5 px-5 text-right text-stone-300">$40</td><td class="py-3.5 px-5 text-right text-stone-300">$80</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$110</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Chicken Kerhai</td><td class="py-3.5 px-5 text-right text-stone-300">$50</td><td class="py-3.5 px-5 text-right text-stone-300">$80</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$120</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Chicken Korma</td><td class="py-3.5 px-5 text-right text-stone-300">$50</td><td class="py-3.5 px-5 text-right text-stone-300">$80</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$120</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Achari Chicken</td><td class="py-3.5 px-5 text-right text-stone-300">$40</td><td class="py-3.5 px-5 text-right text-stone-300">$80</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$110</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Chicken Makhni</td><td class="py-3.5 px-5 text-right text-stone-300">$40</td><td class="py-3.5 px-5 text-right text-stone-300">$80</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$110</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Chicken Tikkar Boti</td><td class="py-3.5 px-5 text-right text-stone-300">$60</td><td class="py-3.5 px-5 text-right text-stone-300">$100</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$135</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Chicken Bihari</td><td class="py-3.5 px-5 text-right text-stone-300">$65</td><td class="py-3.5 px-5 text-right text-stone-300">$120</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$150</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Mix Grill</td><td class="py-3.5 px-5 text-right text-stone-300">$60</td><td class="py-3.5 px-5 text-right text-stone-300">$100</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$150</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Chana</td><td class="py-3.5 px-5 text-right text-stone-300">$30</td><td class="py-3.5 px-5 text-right text-stone-300">$60</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$80</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Kheer</td><td class="py-3.5 px-5 text-right text-stone-300">$45</td><td class="py-3.5 px-5 text-right text-stone-300">$65</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$80</td></tr>
+            <tr class="hover:bg-stone-900/50 transition"><td class="py-3.5 px-5 font-semibold text-white">Brown Rice</td><td class="py-3.5 px-5 text-right text-stone-300">$30</td><td class="py-3.5 px-5 text-right text-stone-300">$50</td><td class="py-3.5 px-5 text-right text-amber-400 font-bold">$75</td></tr>
+          </tbody>
         </table>
       </div>
       <p class="text-center text-stone-500 text-xs mt-4">*Prices are subject to change without notice.</p>
@@ -156,7 +322,7 @@
       <div class="space-y-8">
         <div>
           <span class="text-xs uppercase tracking-[0.25em] text-orange-500 font-semibold">Visit BBQ Nite</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Location & Hours</h2>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Location &amp; Hours</h2>
           <p class="text-stone-300 text-lg font-medium">667 Elmont Rd, Elmont, NY 11003</p>
           <p class="text-stone-400 text-sm mt-1">Phone: <a href="tel:5165324181" class="text-amber-400 hover:underline">(516) 532-4181</a></p>
 
@@ -195,7 +361,7 @@
 
       <!-- Right: Catering & Event Request Form -->
       <div class="p-8 rounded-2xl bg-stone-900/50 border border-stone-800">
-        <h3 class="text-2xl font-bold text-white mb-2">Catering & Food Box Inquiry</h3>
+        <h3 class="text-2xl font-bold text-white mb-2">Catering &amp; Food Box Inquiry</h3>
         <p class="text-stone-400 text-sm mb-6">
           Planning a party or need food boxes? Send us a message or call Khurram at <span class="text-amber-400">(516) 532-4181</span>.
         </p>
@@ -230,146 +396,48 @@
     <p class="mt-1 text-xs text-stone-600">Open Daily: 11:45 AM – 9:46 PM</p>
   </footer>
 
-  <!-- Menu & Catering Data + Interactive Logic -->
+  <!-- Filter & Search Enhancement -->
   <script>
-    const menuSections = [
-      {
-        id: 'tandoori',
-        title: 'Under Tandoori Item',
-        items: [
-          { name: 'Seekh Kabab', price: '$2.50' },
-          { name: 'Chicken Behari', price: '$10' },
-          { name: 'Lamb Chops (2/4pcs)', price: '$8 / $16' },
-          { name: 'Chicken Tikka Boti', price: '$10' },
-          { name: 'Chicken Malai Boti', price: '$10' },
-          { name: 'Chicken Leg', price: '$4' },
-          { name: 'Mixed Grill', price: '$12' },
-          { name: 'Shish Tawook', price: '$10' },
-          { name: 'Tandoori Wings 6PC', price: '$10' }
-        ]
-      },
-      {
-        id: 'traditional',
-        title: 'Traditional',
-        items: [
-          { name: 'Chicken Biryani', price: '$8' },
-          { name: 'Beef Nihari', price: '$14', badge: 'Weekend Special' },
-          { name: 'Goat Korma', price: '$14' },
-          { name: 'Haleem', price: '$12', badge: 'Weekend Special' },
-          { name: 'Chana', price: '$6', badge: 'Lahori Special' },
-          { name: 'Chicken Makhni', price: '$10' },
-          { name: 'Achaari Chicken', price: '$10' },
-          { name: 'Goat Karahi', price: '$16', badge: 'Weekend Only', note: 'Plz call for availability' }
-        ]
-      },
-      {
-        id: 'wings',
-        title: 'Wings & Things',
-        items: [
-          { name: 'Wings 6PCS', price: '$8' },
-          { name: 'Wings 10PCS', price: '$12' },
-          { name: 'Wings 15PCS', price: '$16' },
-          { name: 'Nuggets 8PCS W/Fries', price: '$6' },
-          { name: 'Tenders W/Fries', price: '$7' },
-          { name: 'Masala Fries', price: '$3' },
-          { name: 'Regular Fries', price: '$3' }
-        ]
-      },
-      {
-        id: 'burgers',
-        title: 'Burgers / Gyros',
-        items: [
-          { name: 'Zinger Classic', price: '$6' },
-          { name: 'Zinger 2.0', price: '$9' },
-          { name: 'Double Zinger Burger', price: '$9' },
-          { name: 'Cheese Burger', price: '$6' },
-          { name: 'Double Cheese Burger', price: '$8' },
-          { name: 'Chicken over Rice', price: '$8' },
-          { name: 'Lamb over Rice', price: '$8' },
-          { name: 'Mixed over Rice', price: '$8' },
-          { name: 'Tikka over Rice', price: '$8' },
-          { name: 'Beef Cheese Steak', price: '$8' },
-          { name: 'Chicken Cheese Steak', price: '$8' }
-        ]
-      },
-      {
-        id: 'rolls',
-        title: 'Special Rolls',
-        items: [
-          { name: 'Kabab Roll (Single)', price: '$4' },
-          { name: 'Kabab Roll (Double)', price: '$6' },
-          { name: 'Chicken Tikka Roll', price: '$6' },
-          { name: 'Mixed Gyro Roll', price: '$7', note: 'Lamb + Chicken' },
-          { name: 'Mixed Roll (Chicken)', price: '$6' },
-          { name: 'Lamb Roll', price: '$6' }
-        ]
-      },
-      {
-        id: 'bread',
-        title: 'Bread Special',
-        items: [
-          { name: 'Naan (Butter)', price: '$1.50' },
-          { name: 'Tandoori Roti', price: '$1.50' },
-          { name: 'Sesame Naan', price: '$2' },
-          { name: 'Cheese Naan', price: '$3' },
-          { name: 'Garlic Naan', price: '$3' },
-          { name: 'Onion Kulcha', price: '$3' },
-          { name: 'Keema Naan', price: '$4' }
-        ]
-      },
-      {
-        id: 'drinks',
-        title: 'Drinks Specials',
-        items: [
-          { name: 'Soda Can', price: '$1' },
-          { name: 'Water Bottle', price: '$1' }
-        ]
-      }
-    ];
-
-    const cateringData = [
-      { item: 'Haleem', half: '$60', med: '$100', large: '$135' },
-      { item: 'Nihari', half: '$60', med: '$120', large: '$150' },
-      { item: 'Goat Kerhai', half: '$75', med: '$140', large: '$170' },
-      { item: 'Goat Korma', half: '$55', med: '$90', large: '$125' },
-      { item: 'Chicken Biryani', half: '$40', med: '$80', large: '$110' },
-      { item: 'Goat Biryani', half: '$40', med: '$80', large: '$110' },
-      { item: 'Chicken Kerhai', half: '$50', med: '$80', large: '$120' },
-      { item: 'Chicken Korma', half: '$50', med: '$80', large: '$120' },
-      { item: 'Achari Chicken', half: '$40', med: '$80', large: '$110' },
-      { item: 'Chicken Makhni', half: '$40', med: '$80', large: '$110' },
-      { item: 'Chicken Tikkar Boti', half: '$60', med: '$100', large: '$135' },
-      { item: 'Chicken Bihari', half: '$65', med: '$120', large: '$150' },
-      { item: 'Mix Grill', half: '$60', med: '$100', large: '$150' },
-      { item: 'Chana', half: '$30', med: '$60', large: '$80' },
-      { item: 'Kheer', half: '$45', med: '$65', large: '$80' },
-      { item: 'Brown Rice', half: '$30', med: '$50', large: '$75' }
-    ];
-
     let activeCategory = 'all';
 
-    function setCategory(catId) {
-      activeCategory = catId;
-      renderTabs();
-      renderMenu();
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = 'tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50';
+      });
+      btn.className = 'tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-amber-500 text-black';
+      filterMenu();
     }
 
-    function renderTabs() {
-      const tabsEl = document.getElementById('category-tabs');
-      const tabs = [{ id: 'all', title: 'All Items' }, ...menuSections.map(s => ({ id: s.id, title: s.title }))];
+    function filterMenu() {
+      const query = (document.getElementById('menu-search').value || '').trim().toLowerCase();
+      let visibleSections = 0;
 
-      tabsEl.innerHTML = tabs.map(tab => {
-        const isActive = tab.id === activeCategory;
-        return `
-          <button
-            onclick="setCategory('${tab.id}')"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-              isActive
-                ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20'
-                : 'bg-stone-900 text-stone-300 border border-stone-800 hover:border-amber-500/50'
-            }"
-          >
-            ${tab.title}
-          </button>
-        `;
-      }).jo
+      document.querySelectorAll('.menu-section').forEach(section => {
+        const matchesCat = activeCategory === 'all' || section.dataset.section === activeCategory;
+        let visibleCards = 0;
+
+        section.querySelectorAll('.menu-card').forEach(card => {
+          const matchesText = card.textContent.toLowerCase().includes(query);
+          if (matchesCat && matchesText) {
+            card.style.display = 'flex';
+            visibleCards++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (visibleCards > 0) {
+          section.style.display = 'block';
+          visibleSections++;
+        } else {
+          section.style.display = 'none';
+        }
+      });
+
+      const noRes = document.getElementById('no-results');
+      if (noRes) noRes.style.display = visibleSections === 0 ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
